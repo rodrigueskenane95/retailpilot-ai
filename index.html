@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RetailPilot AI | Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon">◈</span>
+        <div>RetailPilot <strong>AI</strong></div>
+      </div>
+
+      <div class="nav-label">WORKSPACE</div>
+<nav id="mainNavigation">
+  <a href="#dashboard" class="nav-item active">◫ &nbsp; Dashboard</a>
+  <a href="#performance" class="nav-item">▤ &nbsp; Retail Performance</a>
+  <a href="#price-intelligence" class="nav-item">◇ &nbsp; Price Intelligence</a>
+  <a href="#stock-intelligence" class="nav-item">▥ &nbsp; Stock Intelligence</a>
+  <a href="#scenario-simulator" class="nav-item">◉ &nbsp; Scenario Simulator</a>
+  <a href="#opportunities" class="nav-item">⚡ &nbsp; Opportunities</a>
+  <a href="#ai-advisor" class="nav-item">✦ &nbsp; AI Business Advisor</a>
+  <a href="#data-import" class="nav-item">⇪ &nbsp; Data Import</a>
+</nav>
+      <div class="sidebar-bottom">
+        <div class="demo-badge">● DEMO ENVIRONMENT</div>
+        <p>Données 100 % synthétiques</p>
+        <small>RetailPilot AI · MVP v0.1</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">RETAIL INTELLIGENCE PLATFORM</div>
+          <h1 id="dashboard">Executive Dashboard</h1>
+          <p class="subtitle">Transformez vos données retail en décisions commerciales.</p>
+        </div>
+        <div class="avatar">KR</div>
+      </header>
+
+      <section class="filters">
+        <label>
+          Distributeur
+          <select id="retailerFilter">
+            <option value="all">Tous les distributeurs</option>
+          </select>
+        </label>
+        <label>
+          Période
+          <select id="periodFilter">
+            <option value="12">12 dernières semaines</option>
+            <option value="4">4 dernières semaines</option>
+          </select>
+        </label>
+        <span class="data-status">● Données de démonstration</span>
+      </section>
+
+    <section class="kpi-grid" id="dashboard-kpis">
+
+  <article class="kpi-card">
+    <div class="kpi-top">
+      <span>CA SELL-OUT</span>
+      <span class="kpi-icon">◫</span>
+    </div>
+    <h2 id="kpiRevenue">—</h2>
+    <div class="kpi-bottom">
+      <span id="kpiRevenueDetail"></span>
+      <span class="kpi-badge" id="kpiRevenueBadge">—</span>
+    </div>
+  </article>
+
+  <article class="kpi-card">
+    <div class="kpi-top">
+      <span>UNITÉS VENDUES</span>
+      <span class="kpi-icon">▥</span>
+    </div>
+    <h2 id="kpiUnits">—</h2>
+    <div class="kpi-bottom">
+      <span id="kpiUnitsDetail"></span>
+      <span class="kpi-badge" id="kpiUnitsBadge">—</span>
+    </div>
+  </article>
+
+  <article class="kpi-card">
+    <div class="kpi-top">
+      <span>PRIX MOYEN TTC</span>
+      <span class="kpi-icon">◇</span>
+    </div>
+    <h2 id="kpiPrice">—</h2>
+    <div class="kpi-bottom">
+      <span>Prix pondéré par les volumes</span>
+      <span class="kpi-badge neutral">TTC</span>
+    </div>
+  </article>
+
+  <article class="kpi-card">
+    <div class="kpi-top">
+      <span>ALERTES COMMERCIALES</span>
+      <span class="kpi-icon warning">⚡</span>
+    </div>
+    <h2 id="kpiAlerts">—</h2>
+    <div class="kpi-bottom">
+      <span>Situations à investiguer</span>
+      <span class="kpi-badge warning">À traiter</span>
+    </div>
+  </article>
+
+</section>
+
+      <section class="chart-grid" id="dashboard-charts">
+        <article class="panel chart-panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Évolution du sell-out</h3>
+              <p>Chiffre d'affaires hebdomadaire TTC</p>
+            </div>
+          </div>
+          <div id="salesChart" class="chart-container"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Performance distributeurs</h3>
+              <p>Contribution au CA sur la période</p>
+            </div>
+          </div>
+          <div id="retailerChart" class="retailer-donut"></div>
+        </article>
+      </section>
+
+
+      <section class="panel dashboard-opportunity" id="dashboard-opportunity">
+
+  <div class="dashboard-opportunity-header">
+    <div>
+      <span class="opportunity-label">⚡ OPPORTUNITÉ À EXAMINER</span>
+      <h3 id="topOpportunityTitle">Analyse en cours...</h3>
+      <p id="topOpportunityRetailer"></p>
+    </div>
+
+    <button type="button" id="topOpportunityButton">
+      ◉ Simuler une action
+    </button>
+  </div>
+
+  <div class="dashboard-opportunity-metrics" id="topOpportunityMetrics"></div>
+
+        </section>
+
+      <section class="panel table-panel" id="performance">
+        <div class="panel-heading">
+          <div>
+            <h3>Performance produits</h3>
+            <p>Classement des références par chiffre d'affaires</p>
+          </div>
+          <span class="pill">SELL-OUT</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>PRODUIT</th>
+                <th>CATÉGORIE</th>
+                <th>UNITÉS</th>
+                <th>CA TTC</th>
+                <th>PRIX MOYEN</th>
+                <th>ÉVOLUTION*</th>
+              </tr>
+            </thead>
+            <tbody id="productTable"></tbody>
+          </table>
+        </div>
+        <p class="table-note">* Évolution des volumes entre les deux moitiés de la période sélectionnée.</p>
+      </section>
+<section class="panel" id="price-intelligence">
+  <div class="panel-heading">
+    <div>
+      <h3>Price Intelligence</h3>
+      <p>Analyse du positionnement prix par distributeur</p>
+    </div>
+    <span class="pill">PRICE MONITORING</span>
+  </div>
+
+  <div class="price-toolbar">
+    <label for="priceProductFilter">Référence analysée</label>
+    <select id="priceProductFilter"></select>
+  </div>
+
+  <div class="price-summary" id="priceSummary"></div>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>DISTRIBUTEUR</th>
+          <th>PRIX MOYEN TTC</th>
+          <th>ÉCART VS MARCHÉ</th>
+          <th>UNITÉS VENDUES</th>
+          <th>ÉVOLUTION VOLUMES</th>
+          <th>STATUT</th>
+        </tr>
+      </thead>
+      <tbody id="priceTable"></tbody>
+    </table>
+  </div>
+
+  <p class="table-note">
+    Prix moyens pondérés par les volumes. Référence marché :
+    moyenne pondérée des distributeurs présents dans le jeu de données.
+    Données fictives.
+  </p>
+</section>
+<section class="panel" id="stock-intelligence">
+  <div class="panel-heading">
+    <div>
+      <h3>Stock Intelligence</h3>
+      <p>Disponibilité et couverture de stock chez les distributeurs</p>
+    </div>
+    <span class="pill">INVENTORY MONITORING</span>
+  </div>
+
+  <div class="price-toolbar">
+    <label for="stockProductFilter">Référence analysée</label>
+    <select id="stockProductFilter"></select>
+  </div>
+
+  <div class="price-summary" id="stockSummary"></div>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>DISTRIBUTEUR</th>
+          <th>STOCK DISPONIBLE</th>
+          <th>VENTES / SEMAINE</th>
+          <th>COUVERTURE</th>
+          <th>STATUT</th>
+        </tr>
+      </thead>
+      <tbody id="stockTable"></tbody>
+    </table>
+  </div>
+
+  <p class="table-note">
+    Stocks fictifs à fin S12. Couverture calculée à partir
+    des ventes moyennes de la période sélectionnée.
+    Seuils de démonstration : rupture &lt; 2 semaines,
+    surstock &gt; 8 semaines.
+  </p>
+</section>
+
+<section class="panel" id="scenario-simulator">
+  <div class="panel-heading">
+    <div>
+      <h3>Scenario Simulator</h3>
+      <p>Évaluez l'impact potentiel d'une activation promotionnelle</p>
+    </div>
+    <span class="pill">WHAT-IF ANALYSIS</span>
+  </div>
+
+  <div class="simulator-grid">
+    <div class="simulator-controls">
+      <h4>Paramètres de simulation</h4>
+
+      <label for="simProduct">Référence produit</label>
+      <select id="simProduct"></select>
+
+      <label for="simRetailer">Distributeur</label>
+      <select id="simRetailer"></select>
+
+      <label for="simDiscount">Baisse du prix consommateur (%)</label>
+      <input type="number" id="simDiscount" value="10" min="0" max="90" step="1">
+
+      <label for="simElasticity">Élasticité-prix de la demande</label>
+      <input type="number" id="simElasticity" value="-1.5" min="-10" max="0" step="0.1">
+
+      <label for="simManufacturerRevenue">Revenu fabricant HT / unité (€)</label>
+      <input type="number" id="simManufacturerRevenue" value="100" min="0.01" step="0.01">
+
+      <label for="simCost">Coût unitaire fabricant (€)</label>
+      <input type="number" id="simCost" value="65" min="0" step="0.01">
+
+      <label for="simFunding">Part de la remise financée par le fabricant (%)</label>
+      <input type="number" id="simFunding" value="50" min="0" max="100" step="5">
+
+      <label for="simVat">TVA applicable (%)</label>
+      <input type="number" id="simVat" value="20" min="0" max="30" step="0.1">
+
+      <button type="button" id="runSimulation">Calculer le scénario</button>
+      <p id="simError" role="alert"></p>
+    </div>
+
+    <div class="simulator-results">
+      <h4>Résultats de la simulation</h4>
+      <div class="simulator-kpis" id="simulatorKpis"></div>
+      <div id="simulationInsight"></div>
+    </div>
+  </div>
+
+  <p class="table-note">
+    Simulation indicative sur la période sélectionnée.
+    Hypothèses synthétiques, sans prise en compte de la TVA récupérable,
+    des remises arrière, des coûts logistiques ou des effets concurrentiels.
+    Le revenu fabricant et le coût unitaire doivent être renseignés
+    pour chaque référence.
+  </p>
+</section>
+
+<section class="panel opportunities-panel" id="opportunities">
+  <div class="panel-heading">
+    <div>
+      <h3>Opportunity Engine</h3>
+      <p>Recommandations commerciales croisées : ventes, prix et stocks</p>
+    </div>
+    <span class="pill orange">BUSINESS INTELLIGENCE</span>
+  </div>
+
+  <div class="engine-summary" id="engineSummary"></div>
+
+  <div class="engine-toolbar">
+    <label for="priorityFilter">Priorité</label>
+    <select id="priorityFilter">
+      <option value="all">Toutes les priorités</option>
+      <option value="high">Élevée (≥ 70)</option>
+      <option value="medium">Modérée (40–69)</option>
+      <option value="low">Faible (&lt; 40)</option>
+    </select>
+  </div>
+
+  <div id="opportunityList"></div>
+
+  <p class="table-note">
+    Scores indicatifs basés sur des règles métier.
+    Les recommandations doivent être validées par un responsable commercial.
+  </p>
+</section>
+
+<section class="panel" id="ai-advisor">
+  <div class="panel-heading">
+    <div>
+      <h3>AI Business Advisor</h3>
+      <p>Interrogez vos données commerciales en langage naturel</p>
+    </div>
+    <span class="pill">BUSINESS ASSISTANT</span>
+  </div>
+
+  <div class="advisor-layout">
+    <div class="advisor-suggestions">
+      <h4>Questions suggérées</h4>
+
+      <button type="button" class="advisor-question"
+        data-question="Quelles sont les opportunités prioritaires ?">
+        Quelles sont les opportunités prioritaires ?
+      </button>
+
+      <button type="button" class="advisor-question"
+        data-question="Quels produits sont en difficulté ?">
+        Quels produits sont en difficulté ?
+      </button>
+
+      <button type="button" class="advisor-question"
+        data-question="Quels produits risquent une rupture ?">
+        Quels produits risquent une rupture ?
+      </button>
+
+      <button type="button" class="advisor-question"
+        data-question="Quels produits présentent un surstock ?">
+        Quels produits présentent un surstock ?
+      </button>
+
+      <button type="button" class="advisor-question"
+        data-question="Quels produits sont trop chers ?">
+        Quels produits sont trop chers ?
+      </button>
+    </div>
+
+    <div class="advisor-chat">
+      <div class="advisor-messages" id="advisorMessages" aria-live="polite">
+        <div class="advisor-message assistant">
+          <strong>RetailPilot Advisor</strong>
+          <p>
+            Bonjour ! Je peux analyser les ventes, les prix,
+            les stocks et les opportunités commerciales.
+            Sélectionnez une question ou écrivez votre demande.
+          </p>
+        </div>
+      </div>
+
+      <form id="advisorForm" class="advisor-input">
+        <input
+          type="text"
+          id="advisorQuestion"
+          placeholder="Ex. Quels produits sont en difficulté ?"
+          aria-label="Votre question commerciale"
+          maxlength="300"
+          required
+        >
+        <button type="submit">Envoyer →</button>
+      </form>
+    </div>
+  </div>
+
+  <p class="table-note">
+    Assistant métier déterministe, sans LLM.
+    Réponses calculées sur des données synthétiques.
+    Les analyses ne constituent pas des recommandations commerciales définitives.
+  </p>
+</section>
+
+<section class="panel" id="data-import">
+  <div class="panel-heading">
+    <div>
+      <h3>Data Import Center</h3>
+      <p>Importez vos données commerciales pour alimenter RetailPilot AI</p>
+    </div>
+    <span class="pill">DATA MANAGEMENT</span>
+  </div>
+
+  <div class="import-actions">
+    <button type="button" id="downloadTemplate">Télécharger le modèle CSV</button>
+    <button type="button" id="resetDemoData">Restaurer les données démo</button>
+  </div>
+
+  <div class="import-zone">
+    <label for="csvFile">Sélectionner un fichier CSV</label>
+    <input type="file" id="csvFile" accept=".csv,text/csv">
+    <p>Colonnes attendues : productId, product, category, retailer, week, units, price, revenue.</p>
+  </div>
+
+  <div id="importStatus" role="status" aria-live="polite"></div>
+  <div id="importPreview" class="table-scroll"></div>
+
+  <button type="button" id="confirmImport" disabled>
+    Valider l'import
+  </button>
+
+  <p class="table-note">
+    Les données sont traitées localement dans votre navigateur.
+    Aucun transfert vers un serveur n'est effectué par ce module.
+    Utilisez uniquement des données autorisées.
+  </p>
+</section>
+
+      <footer>RetailPilot AI · Prototype indépendant · Données fictives</footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
